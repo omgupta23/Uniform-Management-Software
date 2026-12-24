@@ -47,6 +47,7 @@ module.exports = function auth(app) {
     sessions.set(t, Date.now() + TTL);
     res.cookie("ku_session", t, {
       httpOnly: true,
+      secure: !!process.env.RENDER,
       sameSite: "strict",
       maxAge: TTL,
     });
